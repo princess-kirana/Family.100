@@ -133,7 +133,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:60}
 "use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let S={fm:[0,1],cd:1,tl:25,md:'h',snd:true,vol:.8,vc:'',hg:'f',tn:['Keluarga Deni','Keluarga Santoso'],mb:[['Deni','Rurin','Kevin','Kirana'],['Santoso','Wati','Budi','Siti']],last:null};
+let S={fm:[0,1],cd:1,tl:25,th:'all',md:'h',snd:true,vol:.8,vc:'',hg:'f',tn:['Keluarga Deni','Keluarga Santoso'],mb:[['Deni','Rurin','Kevin','Kirana'],['Santoso','Wati','Budi','Siti']],last:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem('f100')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('f100',JSON.stringify(S))}catch(e){}};
 const getH=()=>{try{return JSON.parse(localStorage.getItem('f100h')||'[]')}catch(e){return[]}};
@@ -171,7 +171,7 @@ const sfx={
  clap:()=>{for(let i=0;i<14;i++)noise(.08,.35,i*.11)},
  intro:()=>{[523,659,784,1047,784,1047,1318].forEach((f,i)=>tone(f,.25,'triangle',.25,i*.17))},
  win:()=>{[523,659,784,1047,1047,784,1047,1318].forEach((f,i)=>tone(f,.3,'triangle',.3,i*.18));sfx.clap()},
- tense:()=>{tone(80,.4,'sawtooth',.15)}
+ tense:()=>{tone(80,.4,'sawtooth',.15)},top:()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,.3,'triangle',.25,i*.09))}
 };
 let voices=[];
 function loadVoices(){voices=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^id|^in/i.test(v.lang));
@@ -201,7 +201,12 @@ const DB=[[
 "Sebutkan hewan yang bisa terbang!|Burung:40,Kupu-kupu:20,Lebah:14,Kelelawar:12,Nyamuk:8,Capung:6",
 "Sebutkan buah yang kulitnya harus dikupas!|Pisang:32,Jeruk:26,Mangga:16,Salak:12,Rambutan:8,Nanas:6",
 "Sebutkan benda di ruang tamu!|Sofa/kursi:32,Meja:26,TV:18,Lemari hias:10,Karpet:8,Jam dinding:6",
-"Sebutkan alat tulis!|Pensil:30,Pulpen:28,Penghapus:16,Penggaris:12,Spidol:8,Buku:6"
+"Sebutkan alat tulis!|Pensil:30,Pulpen:28,Penghapus:16,Penggaris:12,Spidol:8,Buku:6",
+"Sebutkan hewan yang hidup di air!|Ikan:40,Paus:16,Katak:14,Hiu:12,Penyu:10,Bebek:8",
+"Sebutkan pelajaran favorit anak sekolah!|Olahraga:34,Matematika:20,Seni/menggambar:16,IPA:12,Bahasa Inggris:10,Agama:8",
+"Sebutkan benda elektronik di rumah!|TV:32,Kulkas:24,Kipas angin:16,Setrika:12,Rice cooker/magic com:10,Mesin cuci:6",
+"Sebutkan makanan sahur!|Nasi:34,Telur:24,Ayam goreng/ayam:16,Tempe:10,Sayur:10,Kurma:6",
+"Sebutkan merek HP yang dikenal!|Samsung:30,iPhone/Apple:24,Oppo:18,Vivo:12,Xiaomi:10,Realme:6"
 ],[
 "Sebutkan pekerjaan yang banyak dikenal orang!|Guru:30,Dokter:25,Polisi:18,Petani:12,Pedagang:9,Sopir:6",
 "Sebutkan kegiatan di bulan Ramadan!|Sahur:28,Tarawih:24,Tadarus/mengaji:18,Ngabuburit:14,Buka puasa:10,Bagi takjil:6",
@@ -216,7 +221,12 @@ const DB=[[
 "Sebutkan penyebab banjir!|Hujan deras:32,Sampah:30,Selokan tersumbat:16,Sungai meluap:12,Hutan gundul:6,Tanggul jebol:4",
 "Sebutkan perlengkapan di kamar mandi!|Gayung:28,Ember:24,Sabun:18,Sikat gigi:14,Handuk:10,Shampo:6",
 "Sebutkan hal yang membuat orang ngantuk!|Kenyang:30,Begadang:26,Hujan:16,Pelajaran:14,Kasur:8,Lelah:6",
-"Sebutkan aplikasi belanja atau transportasi online!|Gojek:32,Grab:26,Shopee:18,Tokopedia:12,Lazada:8,Traveloka:4"
+"Sebutkan aplikasi belanja atau transportasi online!|Gojek:32,Grab:26,Shopee:18,Tokopedia:12,Lazada:8,Traveloka:4",
+"Sebutkan hewan yang ditakuti orang!|Ular:34,Kecoa:22,Tikus:16,Buaya:12,Laba-laba:10,Cicak:6",
+"Sebutkan hal yang dilakukan murid di sekolah!|Belajar:30,Bermain:24,Upacara:16,Jajan:14,Mengobrol:10,Piket:6",
+"Sebutkan kegunaan HP!|Menelepon:26,Main game:22,Media sosial:20,Foto:14,Nonton video/youtube:12,Belanja online:6",
+"Sebutkan makanan yang ada saat Lebaran!|Ketupat:30,Opor ayam/opor:24,Nastar:18,Rendang:14,Kastengel:8,Sambal goreng:6",
+"Sebutkan benda yang ada di kelas!|Papan tulis:30,Meja:24,Kursi:20,Kipas angin/kipas:12,Penghapus:8,Jam dinding:6"
 ],[
 "Sebutkan acara TV yang disukai keluarga!|Sinetron:30,Berita:22,Kartun:18,Film:14,Dangdut:10,Sepak bola/bola:6",
 "Sebutkan jajanan pasar Indonesia!|Klepon:28,Onde-onde:22,Lemper:18,Dadar gulung:14,Getuk:10,Kue lumpur:8",
@@ -231,7 +241,13 @@ const DB=[[
 "Sebutkan nama bulan Hijriah!|Ramadan:40,Muharram:20,Syawal:14,Rajab:12,Safar:8,Zulhijah:6",
 "Sebutkan permainan tradisional Indonesia!|Petak umpet:30,Congklak:20,Engklek:18,Kelereng:14,Lompat tali:10,Gobak sodor:8",
 "Sebutkan yang dilakukan orang di warung kopi!|Ngopi:34,Ngobrol:28,Main game/HP:14,Nonton bola:12,Main catur/kartu:8,Baca koran:4",
-"Sebutkan yang ada di sawah!|Padi:36,Petani:24,Kerbau:14,Burung:10,Orang-orangan sawah:10,Capung:6"
+"Sebutkan yang ada di sawah!|Padi:36,Petani:24,Kerbau:14,Burung:10,Orang-orangan sawah:10,Capung:6",
+"Sebutkan hewan yang sering muncul di dongeng!|Kancil:34,Singa:20,Serigala:16,Buaya:12,Kelinci:10,Ular:8",
+"Sebutkan hal yang bikin murid senang di sekolah!|Bel pulang/pulang:32,Libur:26,Istirahat:20,Jajan:10,Olahraga:8,Guru tidak masuk:4",
+"Sebutkan fitur HP yang sering dipakai!|Kamera:30,WhatsApp:24,Senter:16,Alarm/jam:14,Kalkulator:10,Kalender:6",
+"Sebutkan benda untuk membangunkan sahur!|Alarm:34,HP:24,Bedug:16,Ibu:14,Pengeras suara masjid/masjid:8,Kentongan:4",
+"Sebutkan makanan yang identik pedas!|Sambal:32,Seblak:22,Cabai/rawit:20,Mie pedas/mie:14,Bakso:8,Keripik pedas:4",
+"Sebutkan hukuman di sekolah!|Berdiri di depan kelas/berdiri:30,Lari keliling lapangan/lari:26,Membersihkan kelas/membersihkan:18,Menulis:12,Berjemur/dijemur:8,Dipanggil orang tua:6"
 ]];
 const FQ=[
 "Sebutkan buah untuk berbuka puasa!|Kurma:35,Pisang:20,Semangka:18,Melon:12,Jeruk:9,Kolang-kaling:6",
@@ -244,6 +260,8 @@ const FQ=[
 "Sebutkan sayuran yang sering dimasak!|Bayam:28,Kangkung:26,Wortel:18,Kol/kubis:12,Sawi:10,Buncis:6",
 "Sebutkan tenaga kesehatan di rumah sakit!|Dokter:40,Perawat:30,Apoteker:12,Bidan:8,Dokter gigi:6,Ahli gizi:4",
 "Sebutkan perlengkapan salat!|Sajadah:35,Mukena:25,Sarung:18,Peci:12,Al-Quran:6,Tasbih:4"];
+const TH={ram:/Ramadan|puasa|sahur|Lebaran|masjid|salat|Hijriah|mudik/i,mkn:/makanan|minuman|buah|bumbu|jajanan|sayur|masak/i,hwn:/hewan|binatang/i,skl:/sekolah|pelajaran|murid|alat tulis|tas |kelas/i,tek:/\bHP\b|aplikasi|elektronik|\bTV\b|online/i,rmh:/rumah|dapur|kamar|ruang tamu|perabot|barang|benda/i};
+function pick2(a){const re=TH[S.th];if(re){const m=a.filter(s=>re.test(s.split('|')[0]));if(m.length>=2)return shuf(m).slice(0,2)}return shuf(a).slice(0,2)}
 const parse=s=>{const[q,a]=s.split('|');return{q,a:a.split(',').map(x=>{const[n,p]=x.split(':');const v=n.split('/');return{v,t:v[0],pts:+p}})}};
 const nz=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 function find(t,list,skip){const x=nz(t);if(x.length<2)return-1;
@@ -329,15 +347,15 @@ $('#bClr').onclick=function(){if(this.dataset.s){try{localStorage.removeItem('f1
 
 /* ---------- setup ---------- */
 function drawSetup(){
- let h='<label>Mode permainan</label><select id="md"><option value="h">Manusia lawan manusia</option><option value="c">Manusia lawan komputer</option></select><label>Tingkat komputer</label><select id="cd"><option value="0">Mudah</option><option value="1">Sedang</option><option value="2">Sulit</option></select><label>Batas waktu menjawab</label><select id="tl"><option value="0">Tanpa batas</option><option value="15">15 detik</option><option value="25">25 detik</option><option value="40">40 detik</option></select><label>Pembawa acara</label><div class="hpick"><button data-g="f">'+av(HOST.f)+'<br>Wanita</button><button data-g="m">'+av(HOST.m)+'<br>Pria</button></div>';[0,1].forEach(t=>{h+='<label>Lambang keluarga '+(t+1)+'</label><div class="fstrip">'+FAM.map((f,i)=>'<img data-i="'+i+'" data-t="'+t+'" class="'+(S.fm[t]===i?'on':'')+'" src="'+EMB[f.k]+'" alt="'+f.n+'">').join('')+'</div><label>Nama keluarga '+(t+1)+'</label><input id="tn'+t+'" value="'+esc(S.tn[t])+'" maxlength="22"><label>Jumlah anggota</label><select id="nc'+t+'">'+[2,3,4].map(n=>'<option'+(S.mb[t].length===n?' selected':'')+'>'+n+'</option>').join('')+'</select><div id="mm'+t+'"></div>'});
- $('#suForm').innerHTML=h;$('#md').value=S.md;$('#cd').value=S.cd;$('#tl').value=S.tl;$$('.fstrip img').forEach(im=>im.onclick=()=>{const t=+im.dataset.t,i=+im.dataset.i;S.fm[t]=i;$$('.fstrip img[data-t="'+t+'"]').forEach(x=>x.classList.toggle('on',x===im));$('#tn'+t).value='Keluarga '+FAM[i].n});$$('.hpick button').forEach(b=>{b.classList.toggle('on',b.dataset.g===S.hg);b.onclick=()=>{S.hg=b.dataset.g;$$('.hpick button').forEach(x=>x.classList.toggle('on',x===b));renderHost()}});[0,1].forEach(t=>{const f=()=>{const n=+$('#nc'+t).value;let m='';for(let i=0;i<n;i++)m+='<input class="mi'+t+'" style="margin-top:5px" maxlength="14" placeholder="Pemain '+(i+1)+'" value="'+esc(S.mb[t][i]||'Pemain '+(i+1))+'">';$('#mm'+t).innerHTML=m};$('#nc'+t).onchange=f;f()})}
+ let h='<label>Mode permainan</label><select id="md"><option value="h">Manusia lawan manusia</option><option value="c">Manusia lawan komputer</option></select><label>Tingkat komputer</label><select id="cd"><option value="0">Mudah</option><option value="1">Sedang</option><option value="2">Sulit</option></select><label>Batas waktu menjawab</label><select id="tl"><option value="0">Tanpa batas</option><option value="15">15 detik</option><option value="25">25 detik</option><option value="40">40 detik</option></select><label>Tema soal</label><select id="th"><option value="all">Semua tema</option><option value="ram">Ramadan dan Islam</option><option value="mkn">Makanan dan minuman</option><option value="hwn">Hewan</option><option value="skl">Sekolah</option><option value="tek">Teknologi dan HP</option><option value="rmh">Rumah tangga</option></select><label>Pembawa acara</label><div class="hpick"><button data-g="f">'+av(HOST.f)+'<br>Wanita</button><button data-g="m">'+av(HOST.m)+'<br>Pria</button></div>';[0,1].forEach(t=>{h+='<label>Lambang keluarga '+(t+1)+'</label><div class="fstrip">'+FAM.map((f,i)=>'<img data-i="'+i+'" data-t="'+t+'" class="'+(S.fm[t]===i?'on':'')+'" src="'+EMB[f.k]+'" alt="'+f.n+'">').join('')+'</div><label>Nama keluarga '+(t+1)+'</label><input id="tn'+t+'" value="'+esc(S.tn[t])+'" maxlength="22"><label>Jumlah anggota</label><select id="nc'+t+'">'+[2,3,4].map(n=>'<option'+(S.mb[t].length===n?' selected':'')+'>'+n+'</option>').join('')+'</select><div id="mm'+t+'"></div>'});
+ $('#suForm').innerHTML=h;$('#md').value=S.md;$('#cd').value=S.cd;$('#tl').value=S.tl;$('#th').value=S.th||'all';$$('.fstrip img').forEach(im=>im.onclick=()=>{const t=+im.dataset.t,i=+im.dataset.i;S.fm[t]=i;$$('.fstrip img[data-t="'+t+'"]').forEach(x=>x.classList.toggle('on',x===im));$('#tn'+t).value='Keluarga '+FAM[i].n});$$('.hpick button').forEach(b=>{b.classList.toggle('on',b.dataset.g===S.hg);b.onclick=()=>{S.hg=b.dataset.g;$$('.hpick button').forEach(x=>x.classList.toggle('on',x===b));renderHost()}});[0,1].forEach(t=>{const f=()=>{const n=+$('#nc'+t).value;let m='';for(let i=0;i<n;i++)m+='<input class="mi'+t+'" style="margin-top:5px" maxlength="14" placeholder="Pemain '+(i+1)+'" value="'+esc(S.mb[t][i]||'Pemain '+(i+1))+'">';$('#mm'+t).innerHTML=m};$('#nc'+t).onchange=f;f()})}
 $('#bStart').onclick=()=>{sfx.intro();drawSetup();go('setup')};
 
 /* ---------- permainan utama ---------- */
 let G={},F=null;
-$('#bGo').onclick=()=>{S.md=$('#md').value;S.cd=+$('#cd').value;S.tl=+$('#tl').value;
+$('#bGo').onclick=()=>{S.md=$('#md').value;S.cd=+$('#cd').value;S.tl=+$('#tl').value;S.th=$('#th').value;
  [0,1].forEach(t=>{S.tn[t]=($('#tn'+t).value.trim()||'Keluarga '+(t+1));S.mb[t]=$$('.mi'+t).map((e,i)=>e.value.trim()||'Pemain '+(i+1))});save();
- const qs=[];DB.forEach((l,i)=>shuf(l.concat(CQ.filter(c=>c.lv===i).map(c=>c.s))).slice(0,2).forEach(s=>qs.push({lv:i,...parse(s)})));
+ const qs=[];DB.forEach((l,i)=>pick2(l.concat(CQ.filter(c=>c.lv===i).map(c=>c.s))).forEach(s=>qs.push({lv:i,...parse(s)})));
  G={qs,i:-1,hn:3,mo:['🙂','🙂'],sc:[0,0],rt:[0,0],wr:[0,0],ctrl:-1,ph:'',pot:0,sx:0,rev:[]};
  renderHost();go('game');$('#bHint').textContent='💡 Petunjuk (3)';sfx.intro();
  say('Selamat datang di Family 100 Indonesia! Kita sambut '+S.tn[0]+' dan '+S.tn[1]+'. Siapa cepat, dia dapat! Mari kita mulai!');
@@ -373,7 +391,7 @@ $('#bz0').onclick=()=>buzz(0);$('#bz1').onclick=()=>buzz(1);
 addEventListener('keydown',e=>{if(!$('#game').classList.contains('on')||e.target.tagName==='INPUT')return;if(e.key==='a'||e.key==='A')buzz(0);if(e.key==='l'||e.key==='L')buzz(1)});
 $('#ans').addEventListener('keydown',e=>{if(e.key==='Enter')submit()});$('#bAns').onclick=submit;
 const comments=['Mantap sekali!','Tepat sekali!','Wah, hebat!','Betul! Penonton bertepuk tangan!'];
-function addPts(i){const q=G.qs[G.i];G.rev[i]=1;G.pot+=q.a[i].pts*mult()}
+function addPts(i){const q=G.qs[G.i];G.rev[i]=1;if(i===0)sfx.top();G.pot+=q.a[i].pts*mult()}
 function submit(){
  if(G.ph!=='play'&&G.ph==='steal'===false)return;
  const tx=$('#ans').value.trim();if(!tx)return;$('#ans').value='';
